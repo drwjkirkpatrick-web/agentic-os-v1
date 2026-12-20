@@ -233,6 +233,26 @@
     return r;
   }
 
+  /* ── offline turn: rule-based planner + local tools + readout answer ────── */
+  async function offlineTurn(session, content) {
+    const calls = offlinePlan(content);
+    const results = [];
+    for (let i = 0; i < calls.length; i++) results.push(await runTool(calls[i].tool, calls[i].args));
+    const finalText = offlineAnswer(content, results);
+    state = 'streaming'; emitState();
+    const chunks = finalText.match(/\S+\s*/g) || [finalText];
+    for (let i = 0; i < chunks.length; i++) {
+      if (abortCtrl && abortCtrl.signal.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
+      emit('agent:delta', { text: chunks[i], sessionId: session.id });
+      if (i % 5 === 4) await new Promise(function (r) { setTimeout(r, 14); });
+    }
+    const am = { role: 'assistant', content: finalText, t: now(), tools: [], offline: true };
+    session.messages.push(am); session.updatedAt = now(); persist();
+    emit('agent:message', { message: am, sessionId: session.id });
+    trace('answer', finalText.replace(/\s+/g, ' ').slice(0, 140));
+    return finalText;
+  }
+
   /* ── send ───────────────────────────────────────────────────────────────── */
   async function send(text, opts) {
     opts = opts || {};
@@ -255,21 +275,7 @@
       const offline = !link || link.kind === 'offline';
 
       if (offline) {
-        const calls = offlinePlan(content);
-        const results = [];
-        for (let i = 0; i < calls.length; i++) results.push(await runTool(calls[i].tool, calls[i].args));
-        finalText = offlineAnswer(content, results);
-        state = 'streaming'; emitState();
-        const chunks = finalText.match(/\S+\s*/g) || [finalText];
-        for (let i = 0; i < chunks.length; i++) {
-          if (abortCtrl.signal.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
-          emit('agent:delta', { text: chunks[i], sessionId: session.id });
-          if (i % 5 === 4) await new Promise(function (r) { setTimeout(r, 14); });
-        }
-        const am = { role: 'assistant', content: finalText, t: now(), tools: [], offline: true };
-        session.messages.push(am); session.updatedAt = now(); persist();
-        emit('agent:message', { message: am, sessionId: session.id });
-        trace('answer', finalText.replace(/\s+/g, ' ').slice(0, 140));
+        finalText = await offlineTurn(session, content);
       } else {
         let transcript = session.messages.slice(-16).map(function (m) { return { role: m.role, content: m.content }; });
         let answered = false;
@@ -278,18 +284,27 @@
           const messages = [{ role: 'system', content: buildSystemPrompt(link) }].concat(transcript);
           let raw = '', visible = '';
           const filt = fenceFilter();
-          const res = await deps.llm.chat(messages, {
-            signal: abortCtrl.signal, timeoutMs: 120000,
-            onDelta: function (piece) {
-              raw += piece;
-              const v = filt.feed(piece);
-              if (v) {
-                visible += v;
-                if (state !== 'streaming') { state = 'streaming'; emitState(); }
-                emit('agent:delta', { text: v, sessionId: session.id });
+          let res;
+          try {
+            res = await deps.llm.chat(messages, {
+              signal: abortCtrl.signal, timeoutMs: 120000, allowOffline: false,
+              onDelta: function (piece) {
+                raw += piece;
+                const v = filt.feed(piece);
+                if (v) {
+                  visible += v;
+                  if (state !== 'streaming') { state = 'streaming'; emitState(); }
+                  emit('agent:delta', { text: v, sessionId: session.id });
+                }
               }
-            }
-          });
+            });
+          } catch (err) {
+            if ((abortCtrl && abortCtrl.signal.aborted) || (err && err.name === 'AbortError')) throw err;
+            trace('warn', 'link failed — ' + String((err && err.message) || err).slice(0, 120) + ' · local planner engaged');
+            finalText = await offlineTurn(session, content);
+            answered = true;
+            break;
+          }
           if (!raw) {
             raw = res.text || '';
             const v = filt.feed(raw);

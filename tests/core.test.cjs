@@ -297,6 +297,17 @@ test('runtime: offline ship\'s computer plans local tools and answers', async ()
   assert.equal(Runtime.offlinePlan('hello there').length, 0);
 });
 
+test('runtime: an unreachable link falls back to the offline planner', async () => {
+  const { calls } = rtDeps({ llm: async () => { throw new Error('HTTP 401 — bad key'); }, toolResult: 'CPU 9% · MEM 40%' });
+  const res = await Runtime.send('status');
+  assert.equal(calls.llm.length, 1);
+  assert.equal(calls.llm[0].o.allowOffline, false, 'runtime asks the client not to swallow the failure');
+  assert.deepEqual(calls.tools.map((c) => c.name), ['sys.status']);
+  assert.ok(res.text.indexOf('CPU 9%') !== -1);
+  assert.equal(Runtime.state(), 'idle');
+  assert.ok(Runtime.trace().some((t) => t.kind === 'warn'));
+});
+
 test('runtime: quickAsk + session management', async () => {
   const { calls } = rtDeps({ llm: async (messages, o) => { if (o.onDelta) o.onDelta('SHORT'); return { text: 'SHORT', ms: 4, model: 'fake' }; } });
   const r = await Runtime.quickAsk('summarise this');
