@@ -1,0 +1,102 @@
+/* OPS — command overview (example task stylesheet) */
+
+.task-overview.active {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.5fr) minmax(0, 1.02fr);
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+.task-overview .ov-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; overflow: hidden; }
+.task-overview .ov-col > .panel { min-height: 0; }
+.task-overview .ov-col > .panel.grow { flex: 1 1 auto; }
+
+/* chronometer */
+.ov-time { font-size: 3.15rem; font-weight: 300; line-height: 0.88; color: var(--lcars-text-data); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; text-align: right; }
+.ov-date { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aos-dim); text-align: right; margin-top: 4px; }
+.ov-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 6px; border-top: 1px dotted var(--aos-line); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); }
+.ov-meta b { color: var(--lcars-text-data); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* system */
+.ov-ros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ov-ros .ro { align-items: flex-start; }
+.ov-ros .ro-k { font-size: 0.54rem; }
+.ov-ros .ro-v { font-size: 1.55rem; text-align: left; }
+.ov-cores { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; align-items: end; height: 34px; margin-top: 8px; }
+.ov-cores i { display: block; background: var(--lcars-data); min-height: 2px; }
+.ov-cores i.hot { background: var(--lcars-alert); }
+.ov-host { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); }
+
+/* palette */
+.ov-pal-name { font-size: 1.3rem; font-weight: 700; line-height: 1; letter-spacing: 0.04em; color: var(--lcars-text-data); }
+.ov-pal-sub { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aos-dim); margin-top: 2px; }
+.ov-sw { display: flex; gap: 3px; height: 14px; margin-top: 8px; }
+.ov-sw i { flex: 1 1 0; }
+
+/* mission board */
+.ov-greet { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lcars-text-data); }
+.ov-greet-sub { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--aos-dim); margin-top: 2px; }
+.ov-launch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+.ov-task {
+  appearance: none; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: 1px;
+  min-height: 42px; padding: 4px 7px;
+  background: #000; color: var(--tc); border: 2px solid var(--tc);
+  font-family: var(--lcars-font); text-transform: uppercase; overflow: hidden;
+}
+.ov-task:hover { background: var(--tc); color: #000; }
+.ov-task .ot-no { font-size: 0.5rem; font-weight: 700; letter-spacing: 0.12em; opacity: 0.6; }
+.ov-task .ot-name { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.07em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-task .ot-sub { font-size: 0.5rem; letter-spacing: 0.06em; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* agent links */
+.ov-link { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 7px; align-items: center; padding: 4px 0; border-bottom: 1px dotted var(--aos-line); }
+.ov-link:last-child { border-bottom: 0; }
+.ov-link .ol-name { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-link .ol-sub { font-size: 0.56rem; color: var(--aos-dim); letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-link.active .ol-name { color: var(--lcars-flash); }
+.ov-link .ol-ms { font-size: 0.58rem; color: var(--aos-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ov-link button { min-height: 22px; padding: 1px 8px; font-size: 0.56rem; }
+
+/* workflow queue */
+.ov-wf { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px dotted var(--aos-line); }
+.ov-wf:last-child { border-bottom: 0; }
+.ov-wf .wf-name { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-wf .wf-sub { font-size: 0.56rem; color: var(--aos-dim); letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-wf .wf-actions { display: flex; align-items: center; gap: 5px; }
+
+/* llm overview */
+.ov-llm-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ov-llm-link { font-size: 0.92rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lcars-text-data); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-llm-model { font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-ctx-row { display: flex; justify-content: space-between; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); margin-top: 7px; }
+.ov-ctx-row b { color: var(--lcars-text-data); font-variant-numeric: tabular-nums; }
+.ov-stats4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }
+.ov-stat { border-left: 2px solid var(--lcars-data-2); padding-left: 6px; min-width: 0; }
+.ov-stat .os-k { display: block; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aos-dim); }
+.ov-stat .os-v { display: block; font-size: 1.02rem; font-weight: 700; color: var(--lcars-text-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ov-spark { width: 100%; height: 46px; display: block; margin-top: 8px; background: rgba(255, 255, 255, 0.03); }
+
+/* trace / log */
+.ov-trace, .ov-log { display: flex; flex-direction: column; gap: 3px; }
+.ov-trace .tr, .ov-log .ev { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px; font-size: 0.62rem; line-height: 1.25; letter-spacing: 0.03em; text-transform: uppercase; }
+.ov-trace .tr time, .ov-log .ev time { color: var(--aos-faint); font-variant-numeric: tabular-nums; }
+.ov-trace .tr .tg, .ov-log .ev .tg { color: var(--aos-dim); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ov-trace .tr.kind-tool .tg { color: var(--lcars-data); }
+.ov-trace .tr.kind-answer .tg { color: var(--lcars-flash); }
+.ov-trace .tr.kind-error .tg { color: var(--lcars-alert); }
+.ov-log .ev.kind-alert .tg { color: var(--lcars-alert); }
+.ov-log .ev.kind-ok .tg { color: var(--lcars-data); }
+.ov-empty { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-faint); }
+
+@media (max-width: 1280px) {
+  .task-overview.active { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .task-overview .ov-col.c { grid-column: 1 / 3; flex-direction: row; overflow: auto; }
+  .task-overview .ov-col.c > .panel { flex: 1 1 0; }
+}
+@media (max-width: 900px) {
+  .task-overview.active { display: flex; flex-direction: column; overflow: auto; }
+  .task-overview .ov-col { flex: 0 0 auto; overflow: visible; }
+  .task-overview .ov-col.c { flex-direction: column; }
+  .task-overview .ov-col > .panel { flex: 0 0 auto; }
+}

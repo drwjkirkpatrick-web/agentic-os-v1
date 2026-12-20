@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-lcars-palette="tng-2369">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic OS v1 — LCARS</title>
+  <meta name="description" content="Agentic OS v1 — a windowless, task-based LCARS desktop operating system with agent links, agentic workflows and an always-on LLM overview.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Cpath d='M6 6h58v16H22v36H6z' fill='%23FFCC66'/%3E%3Ccircle cx='44' cy='44' r='12' fill='%23FF9933'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/lcars.css">
+  <link rel="stylesheet" href="css/os.css">
+  <link rel="stylesheet" href="css/apps/overview.css">
+  <link rel="stylesheet" href="css/apps/files.css">
+  <link rel="stylesheet" href="css/apps/writer.css">
+  <link rel="stylesheet" href="css/apps/terminal.css">
+  <link rel="stylesheet" href="css/apps/calc.css">
+  <link rel="stylesheet" href="css/apps/chrono.css">
+  <link rel="stylesheet" href="css/apps/audio.css">
+  <link rel="stylesheet" href="css/apps/imager.css">
+  <link rel="stylesheet" href="css/apps/studio.css">
+  <link rel="stylesheet" href="css/apps/comm.css">
+  <link rel="stylesheet" href="css/apps/agentops.css">
+  <link rel="stylesheet" href="css/apps/llmview.css">
+  <link rel="stylesheet" href="css/apps/sysmon.css">
+  <link rel="stylesheet" href="css/apps/settings.css">
+</head>
+<body class="lcars-app aos">
+
+<div id="shell" class="shell">
+  <!-- frame elbow -->
+  <div class="elbow-cell" aria-hidden="true">
+    <div class="elbow-wrap">
+      <div class="lcars-elbow"></div>
+      <div class="elbow-tag">AGENTIC<br><span>OS · V1</span></div>
+    </div>
+  </div>
+
+  <!-- title bar -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <h1>Agentic OS</h1>
+      <p>LCARS · v1 · CASTALIA SYSTEMS</p>
+    </div>
+    <div class="topbar-task">
+      <span class="topbar-task-k" id="task-kicker">TASK 01</span>
+      <span class="topbar-task-v" id="task-title">OPS // COMMAND OVERVIEW</span>
+    </div>
+    <div class="topbar-stats" aria-label="Status readouts">
+      <div class="stat"><span class="stat-k">STARDATE</span><span class="stat-v" id="top-stardate">—</span></div>
+      <div class="stat"><span class="stat-k">SHIP TIME</span><span class="stat-v" id="top-time">—</span></div>
+      <div class="stat"><span class="stat-k">AGENT LINK</span><span class="stat-v" id="top-link"><span class="dot" id="top-link-dot"></span><span id="top-link-name">—</span></span></div>
+      <div class="stat"><span class="stat-k">AGENT STATE</span><span class="stat-v" id="top-agent">IDLE</span></div>
+    </div>
+    <button class="btn-theme" id="btn-theme" type="button" title="Cycle the 24 LCARS palettes (T)">
+      <span class="bt-k">THEME</span><span id="theme-name">TNG 2369</span><span class="bt-cycle" aria-hidden="true">⟳</span>
+    </button>
+  </header>
+
+  <!-- left rail (task buttons built by os.js) -->
+  <nav class="rail-left" id="rail-left" aria-label="Tasks"></nav>
+
+  <!-- workspace: one task at a time, no windows -->
+  <section class="workspace" id="workspace" aria-live="polite">
+    <div id="task-host" class="task-host"></div>
+  </section>
+
+  <!-- right telemetry rail (built by os.js) -->
+  <aside class="rail-right" id="rail-right" aria-label="Telemetry and LLM overview"></aside>
+
+  <div class="rail-foot" id="rail-foot" aria-hidden="true"><span>LCARS</span><b>2381</b></div>
+
+  <!-- footer: status ticker + command bar -->
+  <footer class="footer" id="footer">
+    <div class="footer-status"><span class="dot ok lcars-blink" id="foot-dot"></span><span id="foot-msg">ALL SYSTEMS NOMINAL</span></div>
+    <form class="cmdbar" id="cmdbar" autocomplete="off">
+      <label class="cmd-k" for="cmd-input">CMD</label>
+      <input id="cmd-input" type="text" spellcheck="false" placeholder="TYPE A TASK NAME, /RUN WORKFLOW, OR ASK THE AGENT…" autocomplete="off">
+      <button class="btn sm data2" type="submit">EXEC</button>
+    </form>
+    <div class="footer-tags" aria-hidden="true"><i></i><i></i><i></i></div>
+  </footer>
+</div>
+
+<!-- boot overlay -->
+<div id="boot" class="boot" aria-hidden="true">
+  <div class="boot-top"><div class="bt-block"></div><div class="bt-rule"></div><div class="bt-block" style="width:12%"></div></div>
+  <div class="boot-mid">
+    <h1>AGENTIC OS</h1>
+    <h2>LCARS COMPUTER ACCESS / RETRIEVAL SYSTEM · V1</h2>
+    <div class="boot-log" id="boot-log"></div>
+  </div>
+  <div class="boot-bot">
+    <span class="bt-cap"></span>
+    <div class="boot-bar"><i id="boot-bar"></i></div>
+    <span class="boot-skip lcars-blink">PRESS ANY KEY TO SKIP</span>
+  </div>
+</div>
+
+<div id="dialog-layer" class="dialog-layer" hidden></div>
+<div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+
+<!-- core -->
+<script src="js/core/format.js"></script>
+<script src="js/core/mathexpr.js"></script>
+<script src="js/core/palettes.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/bridge.js"></script>
+<script src="js/core/themes.js"></script>
+<script src="js/core/task.js"></script>
+<!-- agent layer -->
+<script src="js/agent/links.js"></script>
+<script src="js/agent/llm.js"></script>
+<script src="js/agent/tools.js"></script>
+<script src="js/agent/workflows.js"></script>
+<script src="js/agent/runtime.js"></script>
+<!-- tasks -->
+<script src="js/apps/overview.js"></script>
+<script src="js/apps/files.js"></script>
+<script src="js/apps/writer.js"></script>
+<script src="js/apps/terminal.js"></script>
+<script src="js/apps/calc.js"></script>
+<script src="js/apps/chrono.js"></script>
+<script src="js/apps/audio.js"></script>
+<script src="js/apps/imager.js"></script>
+<script src="js/apps/studio.js"></script>
+<script src="js/apps/comm.js"></script>
+<script src="js/apps/agentops.js"></script>
+<script src="js/apps/llmview.js"></script>
+<script src="js/apps/sysmon.js"></script>
+<script src="js/apps/settings.js"></script>
+<!-- shell -->
+<script src="js/os.js"></script>
+</body>
+</html>

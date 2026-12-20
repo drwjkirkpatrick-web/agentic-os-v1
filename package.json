@@ -1,0 +1,20 @@
+{
+  "name": "agentic-os-v1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agentic OS v1 — a windowless, task-based LCARS desktop operating system with agent links, agentic workflows and an always-on LLM overview. Electron app for the Jetson; also runs in the browser.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "npm run start:j",
+    "start:j": "electron .",
+    "start:xvfb": "xvfb-run -a electron .",
+    "smoke": "xvfb-run -a electron . --smoke",
+    "serve": "python3 -m http.server 8090 --bind 127.0.0.1",
+    "test": "node --test tests/core.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "40.9.3"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
