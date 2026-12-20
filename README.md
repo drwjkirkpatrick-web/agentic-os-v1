@@ -33,6 +33,10 @@ npm run smoke          # renders once under Xvfb, writes docs/screenshots/electr
 npm run serve          # http://127.0.0.1:8090/index.html  (add ?boot=0 to skip the boot sweep)
 ```
 
+**Live browser demo:** https://agentic-os-v1-psi.vercel.app — the same OS with simulated telemetry, the
+virtual filesystem and the offline ship's computer (a browser cannot reach localhost agent links or run bash).
+Add `?boot=0` to skip the boot sweep. The full desktop build is `npm start` on the Jetson.
+
 **Jetson note:** the shell calls `app.disableHardwareAcceleration()` and `--no-sandbox` — the UI is flat
 colour and Antonio type, so software rendering is plenty and far more reliable on the Tegra stack. Real
 telemetry reads `/sys/class/thermal/thermal_zone*/temp`, `os.cpus()` deltas, `statfs`, and `ps`.
