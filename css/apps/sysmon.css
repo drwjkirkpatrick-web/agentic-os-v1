@@ -1,1 +1,45 @@
-/* placeholder — styles for task "sysmon" (see docs/PLATFORM.md) */
+/* SYS — diagnostics (task 13) */
+
+.task-sysmon.active { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+
+.sm-toolbar {
+  flex: 0 0 auto;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 34px; padding: 0 10px;
+  border: 2px solid var(--lcars-data-2);
+  background: #000;
+  overflow: hidden;
+}
+.sm-toolbar .sm-auto { cursor: pointer; }
+.sm-updated { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sm-updated.err { color: var(--lcars-alert); }
+
+.sm-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; }
+.sm-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; overflow: hidden; }
+.sm-col > .panel { min-height: 0; flex: 0 0 auto; }
+.sm-col > .panel.sm-proc-panel { flex: 1 1 auto; }
+
+.sm-bigwrap { display: flex; align-items: baseline; gap: 4px; }
+.sm-big { font-size: 2.9rem; font-weight: 300; line-height: 0.92; color: var(--lcars-text-data); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.sm-uptime { font-size: 2.1rem; }
+.sm-unit { font-size: 1rem; font-weight: 600; color: var(--aos-dim); letter-spacing: 0.08em; }
+.sm-headrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.sm-line { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); font-variant-numeric: tabular-nums; padding-bottom: 4px; }
+.sm-note { margin-top: 8px; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); }
+.sm-note.hot { color: var(--lcars-alert); }
+
+.sm-cores { display: flex; align-items: flex-end; gap: 5px; height: 108px; margin-top: 10px; padding-top: 4px; border-top: 1px dotted var(--aos-line); }
+.sm-core { flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; }
+.sm-core i { display: block; width: 100%; background: var(--lcars-data); min-height: 3px; }
+.sm-core i.hot { background: var(--lcars-alert); }
+.sm-core span { font-size: 0.5rem; color: var(--aos-faint); letter-spacing: 0.04em; }
+
+.sm-procbox { height: 100%; overflow: auto; }
+.sm-proctbl td { white-space: nowrap; }
+.sm-proctbl td.mono { font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+.sm-proctbl tr.hot td { color: var(--lcars-alert); }
+
+@media (max-width: 1180px) {
+  .sm-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: auto; }
+  .sm-col:last-child { grid-column: 1 / 3; min-height: 260px; }
+}

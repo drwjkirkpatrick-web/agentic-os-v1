@@ -1,1 +1,118 @@
-/* placeholder — styles for task "terminal" (see docs/PLATFORM.md) */
+/* CONSOLE // SHELL — task 04
+   Full-height terminal panel: scrollback fills the workspace, the prompt row
+   is pinned at the bottom. Flat LCARS frame, monospace output, semantic vars. */
+
+.task-terminal.active {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.task-terminal .term-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.task-terminal .term-status {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.task-terminal .term-status.busy {
+  animation: lcars-blink 1s steps(1) infinite;
+}
+
+/* scrollback */
+.task-terminal .term {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 14px;
+  background: var(--lcars-bg);
+  color: var(--lcars-text-data);
+  font-family: var(--lcars-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  cursor: text;
+  outline: none;
+}
+.task-terminal .tl {
+  margin: 0;
+  padding: 0;
+  font-family: var(--lcars-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+.task-terminal .tl-out { color: var(--lcars-text-data); }
+.task-terminal .tl-err { color: var(--lcars-alert); }
+.task-terminal .tl-sys { color: var(--lcars-data-2); }
+.task-terminal .tl-note { color: var(--aos-dim); }
+.task-terminal .tl-cmd { margin-top: 7px; color: var(--lcars-text-data); }
+.task-terminal .tl-cmd .tl-prompt { color: var(--lcars-nav); }
+.task-terminal .tl-cmd .tl-cmdtext { color: var(--lcars-flash); font-weight: 700; }
+
+/* input row */
+.task-terminal .term-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 14px;
+  border-top: 2px solid var(--lcars-nav);
+  background: var(--lcars-bg);
+}
+.task-terminal .term-bar:focus-within {
+  border-top-color: var(--lcars-flash);
+}
+.task-terminal .term-ps {
+  flex: 0 1 auto;
+  max-width: 55%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--lcars-nav);
+  font-family: var(--lcars-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+.task-terminal .term-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--lcars-flash);
+  caret-color: var(--lcars-flash);
+  font-family: var(--lcars-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.task-terminal .term-in:focus,
+.task-terminal .term-in:focus-visible {
+  outline: none;
+}
+.task-terminal .term-in::placeholder {
+  color: var(--aos-faint);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.task-terminal .term-in:disabled {
+  opacity: 0.45;
+}
+
+@media (max-width: 780px) {
+  .task-terminal .term { padding: 8px 10px; }
+  .task-terminal .term,
+  .task-terminal .tl { font-size: 0.72rem; }
+  .task-terminal .term-ps { max-width: 46%; font-size: 0.72rem; }
+  .task-terminal .term-in { font-size: 0.76rem; }
+}

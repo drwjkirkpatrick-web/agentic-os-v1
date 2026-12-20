@@ -35,7 +35,8 @@
   function applyVol() {
     if (!master) return;
     const p = prefs();
-    const v = p.volume == null ? 0.7 : Math.max(0, Math.min(1, Number(p.volume)));
+    const raw = p.volume == null ? 0.7 : Number(p.volume);
+    const v = Math.max(0, Math.min(1, raw > 1 ? raw / 100 : raw));   /* prefs.volume may be 0–100 */
     const mute = p.muted === true;
     master.gain.value = mute ? 0 : v;
   }

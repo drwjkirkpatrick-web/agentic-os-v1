@@ -1,1 +1,79 @@
-/* placeholder — styles for task "files" (see docs/PLATFORM.md) */
+/* ARCHIVE — file manager (task 02) */
+
+.task-files.active {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr 1.1fr;
+  gap: 8px;
+  min-height: 0;
+}
+.task-files > .panel { min-height: 0; min-width: 0; overflow: hidden; }
+
+/* ── LOCATIONS ─────────────────────────────────────────────────────────── */
+.task-files .fl-locs { display: flex; flex-direction: column; gap: 5px; }
+.task-files .fl-loc { min-height: 30px; padding: 2px 12px; justify-content: space-between; }
+.task-files .fl-loc .fl-loc-name { font-weight: 700; letter-spacing: 0.1em; }
+.task-files .fl-loc .fl-loc-path { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.02em; text-transform: none; opacity: 0.68; }
+.task-files .fl-sec { display: flex; align-items: center; gap: 8px; margin: 12px 0 5px; padding-top: 9px; border-top: 1px solid var(--aos-line); }
+.task-files .fl-path-input { width: 100%; }
+.task-files .fl-go-row { margin-top: 6px; }
+.task-files .fl-go-row .btn { flex: 0 0 auto; }
+.task-files .fl-go-row .btn.grow { flex: 1 1 auto; }
+.task-files .fl-cur { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding-top: 8px; border-top: 1px dotted var(--aos-line); min-width: 0; }
+.task-files .fl-cur-v { font-size: 0.82rem; line-height: 1.25; color: var(--lcars-text-data); overflow-wrap: anywhere; }
+.task-files .fl-mode { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 8px; padding-top: 6px; border-top: 1px dotted var(--aos-line); }
+.task-files .fl-mode-v { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); white-space: nowrap; }
+
+/* ── DIRECTORY ─────────────────────────────────────────────────────────── */
+.task-files .fl-dir-body { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.task-files .fl-dir-bar { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid var(--aos-line); min-width: 0; }
+.task-files .fl-dir-path { flex: 1 1 auto; min-width: 0; font-size: 0.76rem; letter-spacing: 0.03em; color: var(--lcars-text-data); }
+.task-files .fl-sim { flex: 0 0 auto; font-size: 0.5rem; padding: 1px 6px; letter-spacing: 0.1em; }
+.task-files .fl-refresh { flex: 0 0 auto; }
+.task-files .fl-err { flex: 0 0 auto; padding: 6px 10px; border-bottom: 1px solid var(--aos-line); color: var(--lcars-alert); font-size: 0.66rem; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; overflow-wrap: anywhere; }
+.task-files .fl-dir-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.task-files .fl-dir-scroll.loading { opacity: 0.5; }
+.task-files .fl-tbl { table-layout: fixed; }
+.task-files .fl-tbl th:nth-child(1),
+.task-files .fl-tbl td:nth-child(1) { width: 22px; padding-left: 10px; padding-right: 0; }
+.task-files .fl-tbl th:nth-child(2),
+.task-files .fl-tbl td:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-files .fl-tbl th:nth-child(3),
+.task-files .fl-tbl td:nth-child(3) { width: 72px; }
+.task-files .fl-tbl th:nth-child(4),
+.task-files .fl-tbl td:nth-child(4) { width: 92px; padding-right: 10px; }
+.task-files .fl-tbl td { padding-top: 5px; padding-bottom: 5px; }
+.task-files .fl-row { cursor: pointer; }
+.task-files .fl-row:focus-visible { outline: 2px solid var(--lcars-flash); outline-offset: -2px; }
+.task-files .fl-mk { font-size: 0.82rem; }
+.task-files .fl-row:not(.sel) .fl-mk.dir { color: var(--lcars-frame); }
+.task-files .fl-row:not(.sel) .fl-mk.file { color: var(--aos-faint); }
+.task-files .fl-row.is-dir:not(.sel) .fl-name { color: var(--lcars-frame); font-weight: 600; }
+.task-files .fl-row:not(.is-dir):not(.sel) .fl-name { color: var(--aos-ink); }
+.task-files .fl-empty-row td { padding: 22px 10px; border-bottom: 0; }
+.task-files .fl-empty { text-align: center; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--aos-faint); }
+
+/* ── INSPECT ───────────────────────────────────────────────────────────── */
+.task-files .fl-inspect { min-width: 0; }
+.task-files .fl-details { margin-bottom: 10px; }
+.task-files .fl-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.task-files .fl-actions .btn { width: 100%; }
+.task-files .fl-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--aos-line); margin-bottom: 6px; }
+.task-files .fl-sub-r { font-size: 0.56rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--aos-faint); white-space: nowrap; }
+.task-files .fl-prev { background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--lcars-data-2); padding: 8px 10px; min-width: 0; }
+.task-files .fl-note { padding: 8px 10px; background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--aos-line); font-size: 0.68rem; line-height: 1.4; letter-spacing: 0.07em; text-transform: uppercase; color: var(--aos-dim); overflow-wrap: anywhere; }
+.task-files .fl-note-err { color: var(--lcars-alert); border-left-color: var(--lcars-alert); }
+.task-files .fl-trunc { margin-top: 5px; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-faint); }
+.task-files .fl-empty-insp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 190px; padding: 18px 8px; text-align: center; }
+.task-files .fl-empty-glyph { font-size: 2.8rem; line-height: 1; color: var(--lcars-data-2); opacity: 0.5; }
+.task-files .fl-empty-t { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--aos-dim); }
+.task-files .fl-empty-insp .hint { max-width: 210px; font-size: 0.58rem; line-height: 1.45; letter-spacing: 0.09em; text-transform: uppercase; }
+
+/* ── responsive ────────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .task-files.active { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-template-rows: minmax(0, 1fr) minmax(0, 0.9fr); }
+  .task-files > .panel.fl-inspect-panel { grid-column: 1 / 3; }
+}
+@media (max-width: 900px) {
+  .task-files.active { display: flex; flex-direction: column; overflow: auto; }
+  .task-files > .panel { flex: 0 0 auto; min-height: 200px; }
+}

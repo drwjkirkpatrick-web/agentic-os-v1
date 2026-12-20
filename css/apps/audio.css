@@ -1,1 +1,167 @@
-/* placeholder — styles for task "audio" (see docs/PLATFORM.md) */
+/* AUDIO — synthesis engine (task 07) */
+
+.task-audio.active {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+.task-audio .aud-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.task-audio .aud-col > .panel { min-height: 0; }
+.task-audio .aud-col > .panel.grow { flex: 1 1 auto; }
+
+/* synthesis engine — track list */
+.task-audio .aud-tracks { display: flex; flex-direction: column; gap: 4px; }
+.task-audio .aud-track {
+  display: grid;
+  grid-template-columns: 10px 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border-left: 3px solid transparent;
+}
+.task-audio .aud-track:hover { background: rgba(255, 255, 255, 0.075); }
+.task-audio .aud-track.playing { background: var(--lcars-flash); border-left-color: var(--lcars-bg); }
+.task-audio .aud-dot { width: 8px; height: 8px; background: var(--lcars-bg); visibility: hidden; }
+.task-audio .aud-track.playing .aud-dot { visibility: visible; }
+.task-audio .aud-no {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--aos-faint);
+  font-variant-numeric: tabular-nums;
+}
+.task-audio .aud-track.playing .aud-no { color: var(--lcars-bg); opacity: 0.55; }
+.task-audio .aud-main { min-width: 0; }
+.task-audio .aud-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--lcars-text-data);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-audio .aud-desc {
+  font-size: 0.62rem;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  color: var(--aos-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-audio .aud-track.playing .aud-name,
+.task-audio .aud-track.playing .aud-desc { color: var(--lcars-bg); }
+.task-audio .aud-track.playing .aud-desc { opacity: 0.68; }
+.task-audio .aud-play { min-width: 58px; }
+
+/* volume */
+.task-audio .aud-vol-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dotted var(--aos-line);
+}
+.task-audio .aud-vol { width: 100%; min-width: 0; accent-color: var(--lcars-primary); cursor: pointer; }
+.task-audio .aud-vol-v {
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--lcars-text-data);
+  font-variant-numeric: tabular-nums;
+}
+
+/* spectrum visualiser */
+.task-audio .aud-vis-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.task-audio .aud-vis-head .hint {
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.task-audio .aud-vis {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 140;
+  margin-top: 4px;
+  background: var(--lcars-bg);
+  border: 1px solid var(--aos-line);
+  border-left: 3px solid var(--lcars-data-2);
+}
+
+/* soundboard */
+.task-audio .aud-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.task-audio .aud-board .aud-snd {
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+}
+.task-audio .aud-board-hint {
+  margin-top: 8px;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* engine notes */
+.task-audio .aud-note-desc {
+  min-height: 2.6em;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  color: var(--aos-dim);
+}
+.task-audio .aud-note {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--aos-line);
+}
+.task-audio .aud-note-k {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lcars-data);
+}
+.task-audio .aud-note p {
+  margin: 0;
+  font-size: 0.64rem;
+  line-height: 1.4;
+  letter-spacing: 0.035em;
+  color: var(--aos-dim);
+}
+
+@media (max-width: 900px) {
+  .task-audio.active { display: flex; flex-direction: column; overflow: auto; }
+  .task-audio .aud-col { flex: 0 0 auto; overflow: visible; }
+  .task-audio .aud-col > .panel { flex: 0 0 auto; }
+}

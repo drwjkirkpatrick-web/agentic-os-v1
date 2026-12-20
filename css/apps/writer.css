@@ -1,1 +1,107 @@
-/* placeholder — styles for task "writer" (see docs/PLATFORM.md) */
+/* LOG // EDITOR — task 03 stylesheet (scoped under .task-writer) */
+
+.task-writer.active { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; min-height: 0; }
+.task-writer > * { min-width: 0; min-height: 0; }
+
+/* right column: documents + agent */
+.task-writer .w-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.task-writer .w-side > .panel { min-height: 0; }
+.task-writer .w-side > .panel.grow { flex: 1 1 auto; }
+
+/* editor */
+.task-writer .w-editor > .panel-b { display: flex; flex-direction: column; gap: 7px; overflow: hidden; padding: 9px 10px 8px; }
+.task-writer .w-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 0 0 auto; }
+.task-writer .w-path { flex: 1 1 200px; min-width: 130px; padding: 4px 7px; font-size: 0.8rem; }
+.task-writer .w-toolbar .btn { min-height: 28px; padding: 2px 11px; font-size: 0.68rem; }
+.task-writer .w-dirty { flex: 0 0 auto; font-size: 0.92rem; line-height: 1; color: var(--lcars-alert); opacity: 0; }
+.task-writer .w-dirty.on { opacity: 1; }
+.task-writer .w-text {
+  text-transform: none;
+  resize: none;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding: 10px 12px;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  tab-size: 2;
+}
+.task-writer .w-status {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding-top: 5px;
+  border-top: 1px solid var(--aos-line);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aos-dim);
+  min-width: 0;
+}
+.task-writer .w-status b { color: var(--lcars-text-data); font-weight: 700; font-variant-numeric: tabular-nums; margin-left: 2px; }
+.task-writer .w-status .w-s-path {
+  margin-left: auto;
+  max-width: 56%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  color: var(--aos-faint);
+}
+
+/* documents */
+.task-writer .w-docs { display: flex; flex-direction: column; gap: 2px; }
+.task-writer .w-sec {
+  margin-top: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--aos-line);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--aos-dim);
+}
+.task-writer .w-sec:first-child { margin-top: 0; }
+.task-writer .w-doc {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border-bottom: 1px dotted var(--aos-line);
+}
+.task-writer .w-doc:hover { background: var(--aos-line); }
+.task-writer .w-doc.sel { background: var(--lcars-flash); color: var(--lcars-bg); }
+.task-writer .w-doc.sel .w-doc-s { color: var(--lcars-bg); opacity: 0.68; }
+.task-writer .w-doc-x { flex: 0 0 auto; min-width: 34px; justify-content: center; padding: 1px 5px; font-size: 0.52rem; }
+.task-writer .w-doc.sel .w-doc-x { color: var(--lcars-bg); box-shadow: inset 0 0 0 1px var(--lcars-bg); }
+.task-writer .w-doc-b { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.task-writer .w-doc-t { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-writer .w-doc-s { font-size: 0.56rem; letter-spacing: 0.04em; color: var(--aos-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* agent */
+.task-writer .w-agent-b { display: flex; flex-direction: column; gap: 8px; }
+.task-writer .w-agent-out {
+  min-height: 54px;
+  max-height: 190px;
+  overflow: auto;
+  padding: 8px 10px;
+  border-left: 3px solid var(--lcars-nav-2);
+  background: transparent;
+}
+.task-writer .w-agent-out.err { color: var(--lcars-alert); border-left-color: var(--lcars-alert); }
+
+@media (max-width: 1000px) {
+  .task-writer.active { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }
+}
