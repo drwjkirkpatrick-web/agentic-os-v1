@@ -266,6 +266,8 @@
     }
     const task = AOSTasks.findByName(text);
     if (task) { AOSTasks.show(task.id); return; }
+    const om = text.match(/^(?:open|go to|switch to|show)\s+(?:task\s+)?(.+)$/i);
+    if (om) { const d = AOSTasks.findByName(om[1]); if (d) { AOSTasks.show(d.id); return; } }
     /* free text → the agent (COMM opens and the message streams in) */
     AOSTasks.show('comm');
     AOSRuntime.send(text).catch(function (e) { toast(e.message || 'agent error', 'alert'); });

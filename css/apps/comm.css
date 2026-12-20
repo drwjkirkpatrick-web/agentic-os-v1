@@ -1,1 +1,121 @@
-/* placeholder — styles for task "comm" (see docs/PLATFORM.md) */
+/* ══════════════════════════════════════════════════════════════════════════
+   COMM — AGENT CHANNEL (task 10)
+   Channel rail (link · sessions · actions) + live transcript
+   (header · scrolling messages · quick chips · composer). Flat LCARS only.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.task-comm.active {
+  display: grid;
+  grid-template-columns: 0.8fr 2.6fr;
+  gap: 8px;
+  min-height: 0;
+  height: 100%;
+}
+.task-comm .cm-side,
+.task-comm .cm-channel { min-height: 0; min-width: 0; overflow: hidden; }
+
+/* ── channel rail ─────────────────────────────────────────────────────────── */
+.task-comm .panel-b.cm-side-b { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.task-comm .cm-side-b > * { flex: 0 0 auto; }
+
+.task-comm .cm-link {
+  appearance: none; cursor: pointer; width: 100%;
+  display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 8px; align-items: center;
+  padding: 6px 8px; text-align: left;
+  background: var(--lcars-bg); color: var(--lcars-text-data);
+  border: 0; border-left: 4px solid var(--lcars-primary);
+  font-family: var(--lcars-font);
+}
+.task-comm .cm-link:hover { background: rgba(255, 255, 255, 0.07); }
+.task-comm .cm-link-b { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.task-comm .cm-link-n { font-size: 0.84rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--lcars-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-comm .cm-link-m { font-size: 0.54rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.task-comm .cm-sessions { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
+.task-comm .cm-sess {
+  appearance: none; cursor: pointer; width: 100%; text-align: left;
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; align-items: center;
+  padding: 4px 7px; border: 0; border-left: 3px solid transparent;
+  background: rgba(255, 255, 255, 0.04); color: var(--lcars-text-data);
+  font-family: var(--lcars-font);
+}
+.task-comm .cm-sess:hover { background: rgba(255, 255, 255, 0.09); }
+.task-comm .cm-sess.sel { background: var(--lcars-flash); color: var(--lcars-bg); border-left-color: var(--lcars-bg); }
+.task-comm .cm-sess-no { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; color: var(--aos-faint); font-variant-numeric: tabular-nums; }
+.task-comm .cm-sess-b { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.task-comm .cm-sess-t { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-comm .cm-sess-s { font-size: 0.54rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--aos-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.task-comm .cm-sess.sel .cm-sess-no,
+.task-comm .cm-sess.sel .cm-sess-s { color: rgba(0, 0, 0, 0.68); }
+
+.task-comm .cm-hint { font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-faint); line-height: 1.35; overflow-wrap: anywhere; }
+.task-comm .cm-linkhint { padding-top: 6px; border-top: 1px dotted var(--aos-line); color: var(--aos-dim); }
+
+/* ── channel panel ────────────────────────────────────────────────────────── */
+.task-comm .panel-b.cm-main { padding: 0; overflow: hidden; display: flex; flex-direction: column; gap: 0; }
+
+.task-comm .cm-head { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 10px; border-bottom: 1px solid var(--aos-line); }
+.task-comm .cm-tw { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.task-comm .cm-title { font-size: 1.04rem; font-weight: 700; line-height: 1.1; letter-spacing: 0.07em; text-transform: uppercase; color: var(--lcars-text-data); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-comm .cm-sub { font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--aos-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.task-comm .cm-head .tag { flex: 0 0 auto; }
+.task-comm .cm-head .btn { flex: 0 0 auto; min-height: 26px; padding: 2px 13px; font-size: 0.66rem; border-radius: 13px; }
+
+/* transcript */
+.task-comm .cm-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 12px; }
+.task-comm .cm-msg {
+  display: flex; flex-direction: column; gap: 2px;
+  max-width: 84%; min-width: 0;
+  padding: 5px 9px 6px;
+  background: rgba(255, 255, 255, 0.045);
+  border-left: 3px solid var(--lcars-data-2);
+}
+.task-comm .cm-msg.assistant { align-self: flex-start; align-items: flex-start; }
+.task-comm .cm-msg.user { align-self: flex-end; align-items: flex-end; background: rgba(255, 255, 255, 0.03); border-left: 0; border-right: 3px solid var(--lcars-primary); }
+.task-comm .cm-msg.error { border-left-color: var(--lcars-alert); }
+.task-comm .cm-msg.interrupted { border-left-color: var(--aos-line); }
+.task-comm .cm-msg.live { border-left-color: var(--lcars-flash); }
+
+.task-comm .cm-meta { display: flex; align-items: baseline; gap: 8px; font-size: 0.56rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; }
+.task-comm .cm-who { color: var(--lcars-data-2); }
+.task-comm .cm-msg.user .cm-who { color: var(--lcars-primary); }
+.task-comm .cm-msg.error .cm-who { color: var(--lcars-alert); }
+.task-comm .cm-msg.interrupted .cm-who { color: var(--aos-faint); }
+.task-comm .cm-time { font-size: 0.54rem; font-weight: 600; letter-spacing: 0.1em; color: var(--aos-faint); font-variant-numeric: tabular-nums; }
+.task-comm .cm-live { font-size: 0.54rem; font-weight: 600; letter-spacing: 0.1em; color: var(--lcars-flash); animation: lcars-blink 1s steps(1) infinite; }
+
+.task-comm .cm-text { font-size: 0.9rem; line-height: 1.46; letter-spacing: 0.02em; white-space: pre-wrap; overflow-wrap: anywhere; text-transform: none; color: var(--lcars-text-data); }
+.task-comm .cm-msg.user .cm-text { color: var(--aos-ink); }
+.task-comm .cm-msg.error .cm-text { color: var(--lcars-alert); }
+.task-comm .cm-msg.interrupted .cm-text { color: var(--aos-faint); }
+.task-comm .cm-msg.live .cm-text::after { content: '▌'; margin-left: 1px; color: var(--lcars-flash); animation: lcars-blink 1s steps(1) infinite; }
+
+/* tool cards */
+.task-comm .cm-tools { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; width: 100%; min-width: 0; }
+.task-comm .cm-tool { min-width: 0; padding: 3px 7px 4px; background: rgba(255, 255, 255, 0.06); border-left: 3px solid var(--lcars-data); }
+.task-comm .cm-tool.bad { border-left-color: var(--lcars-alert); }
+.task-comm .cm-tool-h { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lcars-data); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.task-comm .cm-tool.bad .cm-tool-h { color: var(--lcars-alert); }
+.task-comm .cm-tool-r { font-family: var(--lcars-mono); font-size: 0.62rem; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--aos-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* empty state */
+.task-comm .cm-empty { margin: auto; max-width: 540px; padding: 20px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.task-comm .cm-empty-t { font-size: 1.42rem; font-weight: 700; line-height: 1.05; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lcars-data-2); }
+.task-comm .cm-empty-s { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--aos-dim); }
+.task-comm .cm-empty-h { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.task-comm .cm-empty-h li { font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--aos-faint); }
+
+/* quick chips + composer */
+.task-comm .cm-quick { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 5px; padding: 7px 10px; border-top: 1px dotted var(--aos-line); }
+.task-comm .cm-chip { letter-spacing: 0.07em; }
+
+.task-comm .cm-compose { flex: 0 0 auto; display: flex; align-items: stretch; gap: 8px; padding: 8px 10px 0; border-top: 1px solid var(--aos-line); }
+.task-comm .cm-input { flex: 1 1 auto; min-width: 0; min-height: 50px; max-height: 132px; padding: 6px 9px; font-size: 0.9rem; line-height: 1.35; }
+.task-comm .cm-send { flex: 0 0 auto; min-height: 50px; padding: 0 22px; }
+.task-comm .cm-compose-hint { flex: 0 0 auto; padding: 5px 10px 8px; }
+
+@media (max-width: 900px) {
+  .task-comm.active { grid-template-columns: minmax(0, 1fr); grid-template-rows: 176px minmax(0, 1fr); }
+  .task-comm .panel-b.cm-side-b { overflow: auto; }
+  .task-comm .cm-sessions { flex: 0 0 auto; max-height: 104px; }
+}

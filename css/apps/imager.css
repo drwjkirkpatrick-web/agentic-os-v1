@@ -1,1 +1,84 @@
-/* placeholder — styles for task "imager" (see docs/PLATFORM.md) */
+/* IMAGER — image viewer (task 08) */
+
+.task-imager.active {
+  display: grid;
+  grid-template-columns: 0.95fr 1.9fr 0.95fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+.task-imager > .panel { min-height: 0; min-width: 0; }
+
+/* ── library ────────────────────────────────────────────────────────────── */
+.task-imager .im-lib { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.task-imager .im-open { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; }
+.task-imager .im-open-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.task-imager .im-open-row .inp { flex: 1 1 auto; min-width: 0; }
+.task-imager .im-lib-list { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 3px; padding-right: 2px; }
+.task-imager .im-sec {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-top: 8px; padding-bottom: 3px; border-bottom: 1px solid var(--aos-line); min-width: 0;
+}
+.task-imager .im-sec:first-child { margin-top: 0; }
+.task-imager .im-sec .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-imager .im-sec-r { flex: 0 0 auto; font-size: 0.54rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-faint); white-space: nowrap; }
+.task-imager .im-refresh { flex: 0 0 auto; margin-left: auto; }
+.task-imager .im-row {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0;
+  padding: 5px 7px; text-align: left;
+  background: transparent; color: var(--lcars-text-data);
+  border: 1px solid transparent; border-left: 3px solid var(--lcars-data-2);
+  font-family: var(--lcars-font); text-transform: uppercase;
+}
+.task-imager .im-row:hover { background: var(--aos-line); }
+.task-imager .im-row.sel { background: var(--lcars-flash); color: var(--lcars-bg); border-color: var(--lcars-flash); }
+.task-imager .im-row:focus-visible { outline: 2px solid var(--lcars-flash); outline-offset: 1px; }
+.task-imager .im-row-mk {
+  flex: 0 0 auto; width: 25px; height: 25px; display: grid; place-items: center;
+  background: var(--lcars-data-2); color: var(--lcars-bg);
+  font-size: 0.56rem; font-weight: 700; letter-spacing: 0.03em; font-variant-numeric: tabular-nums;
+}
+.task-imager .im-row.sel .im-row-mk { background: var(--lcars-bg); color: var(--lcars-flash); }
+.task-imager .im-row-txt { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.task-imager .im-row-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-imager .im-row-sub { font-size: 0.54rem; letter-spacing: 0.05em; line-height: 1.2; color: var(--aos-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-imager .im-row.sel .im-row-sub { color: var(--lcars-bg); opacity: 0.68; }
+.task-imager .im-empty, .task-imager .im-note { font-size: 0.58rem; line-height: 1.45; letter-spacing: 0.07em; text-transform: uppercase; color: var(--aos-faint); padding: 2px 0; }
+.task-imager .im-note { margin-top: 4px; padding-left: 7px; border-left: 3px solid var(--aos-line); }
+
+/* ── viewer ─────────────────────────────────────────────────────────────── */
+.task-imager .im-view { display: flex; flex-direction: column; gap: 8px; padding: 8px; overflow: hidden; }
+.task-imager .im-toolbar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.task-imager .im-tb-grp { display: flex; align-items: center; gap: 5px; }
+.task-imager .im-toolbar .btn { min-height: 24px; padding: 1px 9px; font-size: 0.62rem; }
+.task-imager .im-zoom { min-width: 46px; text-align: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--lcars-text-data); font-variant-numeric: tabular-nums; }
+.task-imager .im-stage {
+  flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; padding: 6px;
+  background: var(--lcars-bg); border: 2px solid var(--aos-line);
+}
+.task-imager .im-img { display: block; max-width: 100%; max-height: 100%; transform-origin: center center; user-select: none; -webkit-user-drag: none; }
+.task-imager .im-caption { flex: 0 0 auto; font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aos-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+
+/* ── inspector ──────────────────────────────────────────────────────────── */
+.task-imager .im-insp { display: flex; flex-direction: column; gap: 8px; }
+.task-imager .im-desc {
+  margin-top: 2px; padding: 2px 0 2px 8px; border-left: 3px solid var(--lcars-data-2);
+  font-size: 0.68rem; line-height: 1.45; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--aos-dim); overflow-wrap: anywhere;
+}
+.task-imager .im-handoff { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; border-top: 1px solid var(--aos-line); }
+.task-imager .im-hint { font-size: 0.56rem; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; color: var(--aos-faint); }
+
+@media (max-width: 1180px) {
+  .task-imager.active { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); grid-template-rows: minmax(0, 1fr) minmax(0, 230px); }
+  .task-imager .im-insp-panel { grid-column: 1 / 3; }
+}
+@media (max-width: 900px) {
+  .task-imager.active { display: flex; flex-direction: column; overflow: auto; }
+  .task-imager > .panel { flex: 0 0 auto; }
+  .task-imager .im-view { min-height: 340px; }
+  .task-imager .im-stage { min-height: 280px; }
+}

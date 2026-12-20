@@ -218,7 +218,25 @@ function createWindow() {
       setTimeout(async function () {
         try {
           const diag = await win.webContents.executeJavaScript(
-            "(function(){var t=document.querySelectorAll('.rail-btn').length;var tk=document.querySelectorAll('.task').length;var a=document.querySelector('.task.active');return {title:document.title,tasks:t,mounted:tk,active:a?a.id:null,errors:window.__aosErrors||[],theme:document.documentElement.getAttribute('data-lcars-palette'),cards:document.querySelectorAll('.rcard').length};})()"
+            "(async function(){" +
+            "  var ids = (window.AOSTasks ? AOSTasks.list().map(function(t){return t.id;}) : []);" +
+            "  var fails = [];" +
+            "  for (var i = 0; i < ids.length; i++) {" +
+            "    try { AOSTasks.show(ids[i]); await new Promise(function(r){setTimeout(r, 320);}); }" +
+            "    catch (e) { fails.push(ids[i] + ': ' + (e && e.message ? e.message : e)); }" +
+            "  }" +
+            "  await new Promise(function(r){setTimeout(r, 500);});" +
+            "  if (window.AOSTasks && AOSTasks.get('overview')) AOSTasks.show('overview');" +
+            "  await new Promise(function(r){setTimeout(r, 450);});" +
+            "  var sy = null; try { sy = await AOSBridge.sys(); } catch (e) {}" +
+            "  var upt = document.querySelector('.task-overview .ov-meta b:last-child');" +
+            "  var a = document.querySelector('.task.active');" +
+            "  return {title: document.title, tasks: ids.length, mounted: document.querySelectorAll('.task').length," +
+            "    active: a ? a.id : null, errors: window.__aosErrors || [], taskFails: fails," +
+            "    theme: document.documentElement.getAttribute('data-lcars-palette')," +
+            "    cards: document.querySelectorAll('.rcard').length, rail: document.querySelectorAll('.rail-btn').length," +
+            "    uptime: sy ? sy.uptime : null, sim: sy ? sy.simulated : null, ovUptime: upt ? upt.textContent : null};" +
+            "})()"
           );
           const img = await win.webContents.capturePage();
           const out = path.join(__dirname, '..', 'docs', 'screenshots', 'electron-smoke.png');

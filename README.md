@@ -8,6 +8,15 @@ same tree also opens in a browser with a simulated machine layer.
 
 ![Agentic OS v1 — OPS](docs/screenshots/ops.png)
 
+*OPS in the default TNG 2369 palette — and the same screen in the LCARS 2027 **Luminous Blue** palette:*
+
+![Agentic OS v1 — OPS in Luminous Blue 2027](docs/screenshots/ops-luminous-blue.png)
+
+More screens of every task are in [`docs/screenshots/`](docs/screenshots) (`files.png`, `writer.png`,
+`terminal.png`, `calc.png`, `chrono.png`, `audio.png`, `imager.png`, `studio.png`, `comm.png`,
+`agentops.png`, `llmview.png`, `sysmon.png`, `settings.png`, plus the Electron smoke render
+`electron-smoke.png`).
+
 ## Run it
 
 ```bash
@@ -143,16 +152,23 @@ js/agent/workflows.js      workflow engine + 5 built-ins (UMD, tested)
 js/agent/runtime.js        agent core: sessions, streaming fence filter, tool loop, offline planner (UMD, tested)
 js/apps/<id>.js            14 task modules (OPS + 13)
 js/os.js                   shell bootstrap: rails, readouts, command bar, shortcuts, boot sequence
-tests/core.test.cjs        14 node:test unit tests (format, math, palettes vs themes.css, workflows, runtime)
+tests/core.test.cjs        15 node:test unit tests (format, math, palettes vs themes.css, workflows, runtime)
 docs/PLATFORM.md           the platform contract every task module is written against
 ```
 
 ## Tests & verification
 
 ```bash
-npm test                                     # 14 tests: format, mathexpr, palettes/themes.css, workflows, runtime
-npm run smoke                                # Electron under Xvfb: boots, reports task/error counts, saves a PNG
+npm test          # 15 tests: format, mathexpr, palettes vs themes.css, workflows, runtime (+ offline planner)
+npm run smoke     # Electron under Xvfb: mounts all 14 tasks, reports errors/fails, saves electron-smoke.png
 ```
+
+Current verified state: **15/15 tests pass**; the **Electron smoke run mounts all 14 tasks with 0 errors
+and 0 task failures** and returns to OPS (`SMOKE_RESULT {"tasks":14,"mounted":14,"taskFails":[],"errors":[]}`).
+In the browser the whole suite was exercised end-to-end: every task renders at 1600×1000 with no console
+errors, ARCHIVE → LOG and IMAGER → STUDIO hand-offs work, workflows run and report live step status,
+COMM answers through the offline planner when the Hermes link is unreachable, and all 24 palettes apply
+from CONF and with the `T` key.
 
 The browser build and the Electron build share every line of UI; `AOSBridge` is the only fork
 (`window.AOS` when preloaded by Electron, otherwise the virtual filesystem + simulated telemetry).
